@@ -1,0 +1,41 @@
+.controls {
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+input {
+  padding: 6px;
+  width: 220px;
+}
+
+button {
+  margin-left: 8px;
+  padding: 6px 12px;
+}
+
+.grid {
+  display: inline-block;
+  border: 2px solid black;
+}
+
+.row {
+  display: flex;
+}
+
+.cell {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.robot {
+  background-color: red;
+}
+
+.path {
+  background-color: #c8e6c9;
+}

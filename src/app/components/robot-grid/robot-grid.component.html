@@ -1,0 +1,25 @@
+<div class="controls">
+  <input [(ngModel)]="commands" placeholder="Enter commands (L R F)" />
+  <button (click)="run()">Run</button>
+  <button (click)="reset()">Reset</button>
+
+  <p><b>Position:</b> ({{ robotX }}, {{ robotY }})</p>
+  <p><b>Direction:</b> {{ direction }}</p>
+</div>
+
+<div class="grid">
+  <div class="row" *ngFor="let _ of [].constructor(gridSize); let r = index">
+    <div
+      class="cell"
+      *ngFor="let _ of [].constructor(gridSize); let c = index"
+      [class.robot]="isRobot(c, gridSize - r - 1)"
+      [class.path]="isPath(c, gridSize - r - 1)"
+    >
+      {{
+        getObstacle(c, gridSize - r - 1)?.type === 'Rock' ? '🪨' :
+        getObstacle(c, gridSize - r - 1)?.type === 'Hole' ? '🕳️' :
+        getObstacle(c, gridSize - r - 1)?.type === 'Spinner' ? '🔄' : ''
+      }}
+    </div>
+  </div>
+</div>
